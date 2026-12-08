@@ -3,6 +3,7 @@ from object import*
 from settings import*
 from characters import*
 from enemy import*
+from array import*
 class Game:
     def __init__(self):
         self.width = 1024
@@ -52,9 +53,6 @@ class main_game:
         self.width = 1024
         self.screen = pygame.display.set_mode((1024, 768))
         self.NEA_background = pygame.image.load("img/back_game.png")
-        for i in range(4):
-            for x in range(8):
-                self.grid = pygame.Rect((54 + (152 * x)), (90 + (128 * i)), 152, 128)
         self.turns = [1 , 2 , 3 , 4 , 9]
         self.fighter = fighter()
         self.ranger = ranger()
@@ -102,27 +100,17 @@ class main_game:
             for i in range(self.w_health):
                 pygame.draw.rect(screen, (255, 0, 0), (600 + 4 * i, 680, 4, 20))
             for i in range(self.h_health):
-                pygame.draw.rect(screen, (255, 0, 0), (600 + 5 * i, 720, 5, 20))
-            pygame.draw.rect(screen, (255, 255, 255), self.grid, 2)    
+                pygame.draw.rect(screen, (255, 0, 0), (600 + 5 * i, 720, 5, 20))    
             pygame.display.flip()               
             clock.tick(60)
             while self.fighter.alive == True or self.ranger.alive == True or self.wizard.alive == True or self.healer.alive == True and self.enemy.alive == True:
-                self.screen.blit(pygame.transform.scale(fighter().swing,(152,128)), (54,90))
-                pygame.time.delay(1000)
-                self.screen.blit(pygame.transform.scale(fighter().idle,(152,128)), (54,90))
-
-                #self.fighter.update()
-                #self.ranger.update()
-                #self.wizard.update()
-                #self.healer.update()
-                #self.enemy.update()
-                #for event in pygame.event.get():
-                    #if event.type == pygame.MOUSEBUTTONDOWN:
-                    
-                        #if self.grid.collidepoint(event.pos):
-                            #pygame.quit()
-                            #sys.exit()
-
+                #self.screen.blit(pygame.transform.scale(fighter().swing,(152,128)), (54,90))
+                #pygame.time.delay(1000)
+                #self.screen.blit(pygame.transform.scale(fighter().idle,(152,128)), (54,90))
+                for event in pygame.event.get():
+                    if event.type == pygame.MOUSEBUTTONDOWN:
+                        if self.grid.collidepoint(event.pos):
+                            running = False
                             
                 
 
