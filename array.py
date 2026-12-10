@@ -16,19 +16,3 @@ class position:
         else:
             self.pos[old_pos] = 0
             self.pos[new_pos] = char.get_pos_code()
-
-class grid:
-    def __init__(self, x, y, get_po):
-        self.x = x
-        self.y = y
-        self.get_pos = get_po
-        self.clicked = False
-        self.grid = pygame.Rect(x, y, 152, 128)
-
-    def draw(self, screen):
-        pos = pygame.mouse.get_pos()
-        if self.grid.collidepoint(pos):
-            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
-                self.clicked = True
-                pygame.quit()
-                sys.exit()

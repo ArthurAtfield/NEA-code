@@ -1,3 +1,4 @@
+from grid import*
 import pygame, sys
 from object import*
 from settings import*
@@ -69,6 +70,7 @@ class main_game:
         self.h_health = self.healer.get_health()
         self.turns = [self.fighter, self.ranger, self.wizard, self.healer, self.enemy]
         self.current_turn = 0
+        self.grid = grid(10, 10, self.get_pos)
 
     def run(self):
         pygame.init()
@@ -107,10 +109,12 @@ class main_game:
                 #self.screen.blit(pygame.transform.scale(fighter().swing,(152,128)), (54,90))
                 #pygame.time.delay(1000)
                 #self.screen.blit(pygame.transform.scale(fighter().idle,(152,128)), (54,90))
-                for event in pygame.event.get():
-                    if event.type == pygame.MOUSEBUTTONDOWN:
-                        if self.grid.collidepoint(event.pos):
-                            running = False
+                pos = pygame.mouse.get_pos()
+                if grid(grid).collidepoint(pos):
+                    if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
+                        self.clicked = True
+                        pygame.quit()
+                        sys.exit()
                             
                 
 
